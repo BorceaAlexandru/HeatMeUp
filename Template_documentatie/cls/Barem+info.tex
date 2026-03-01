@@ -1,0 +1,88 @@
+\chapter{Informații utile}
+\markright{\thechapter~Informații utile}
+%%%%%
+
+\section{Încărcare/predare tema}
+{\Large \color{red} În atenția studenților:} 
+\begin{itemize}
+    \item Punctajul acordat temei este de 40 de puncte. A se vedea detaliat baremul în \ref{sec:barem}
+
+    \item Temele rezolvate vor fi încărcate pe Moodle (\textbf{format pdf} folosind acest template) până la termenele limită anunțate pe moodle/Teams. 
+    \item  De asemenea, se va încărca și \textbf{codul sursă al aplicațiiilor}, mai ales daca nu au fost puse explicit și/sau parțial în documentație  (e.g., fișierele \texttt{.ino}).
+    \item Vor fi căteva \textit{deadline-uri}\footnote{Datele exacte vor fi anunțate pe Moodle.} intermediare:
+          \begin{description}
+               \item[S7] \textbf{(5p)} \textit{Deadline 1}  - documentare = 1-2 pagini care să conțină
+                \begin{itemize}
+                    \item  2-3 referințe bibliografice (\textbf{Indicație:} utilizare, dar cu atenție, e.g. , \url{jenni.ai}, \url{https://www.connectedpapers.com/}, \url{scholar.google.com} )
+                    \item motivație
+                    \item analiza preliminară a task-urilor necesare în aplicatie
+                \end{itemize}
+                \item[S12] \textbf{(10p - Bonus/extra)} \textit{Deadline 2}  (ne-obligatoriu, dar ajută ...)
+                    \begin{itemize}
+                        \item structura aplicației
+                        \item simulare sau fizic (argumentat)
+                        \item dificultăți întămpinate
+                        \item \textit{``to do''}-uri 
+                    \end{itemize}
+                \item[S13] \textbf{(20p)} \textit{Deadline 3}  - încărcare draft final documentație
+                \item[S14]  \textbf{(15p)} \textit{Prezentare} - \textit{10-15 min}
+          \end{description}
+
+\item \textbf{\color{red} ATENȚiE!} Utilizarea buclelor de tip busy-wait (\texttt{delay(...)}) conduce la o penalizare de cel puțin  \textbf{20 puncte} {\Huge \color{red} !!!!!}
+\end{itemize}
+
+
+\section{Barem(documentație)}\label{sec:barem}
+
+\begin{center}
+\begin{tabular}{|c|p{12cm}|c|}
+\hline 
+      Secțiune &\centering Grilă punctaj &   \\
+      \hline
+      ~\ref{chap:intro} & Prezentarea/definirea problemei propuse spre rezolvare   &  1.5p \\
+        & \vspace{-1.5em}\begin{itemize}
+            \item descrierea problemei - 0.5p 
+            \item constrângeri/ condiții de bună funcționare - 1p
+        \end{itemize}   &  \\
+      \hline
+       ~\ref{chap:analiza} & Analiza problemei și evidențierea activităților care trebuie abordate în cadrul soluției &  3p \\
+               & \vspace{-1.5em}\begin{itemize}
+            \item descrierea formală a activităților și ``agenților'' implicați în acestea - 1p 
+            \item descrierea și evaluarea unor secvențe corecte de activități (min. 2)  - 1p
+            \item descrierea și evaluarea unor secvențe eronate de activități (min. 2)  - 1p
+        \end{itemize}   &  \\
+      \hline 
+       ~\ref{sec:Structura} & Definirea task-urilor care compun aplicația  &  5p \\
+       & \vspace{-1.5em}\begin{itemize}
+            \item descrierea (în limbaj natural) a task-urilor - 2.5p 
+            \item  descrierea formală  a modului de interacționare a task-urilor - 2.5p
+        \end{itemize}   &  \\
+      \hline
+       
+       \hline
+        ~\ref{sec:Mecanisme} & Prezentarea soluției de implementare   &  5p \\
+        & \vspace{-1.5em}\begin{itemize}
+            \item descrierea modului de sincronizare și evidențierea mecanismelor de sincronizare a task-urilor - 1.5p 
+            \item explicarea alegerii soluției, argumente pentru mecanismele utilizate (de ce nu ați utilizat alte mecanisme?). -  1p
+            \item mecanisme de planificare a task-urilor pe condiție de timp (timere sau task planificator) - 1p 
+            \item organigrame task-uri - 1.5p
+            
+        \end{itemize}     &  \\
+        \hline 
+      ~\ref{sec:implementare} & Prezentarea codului & 2.5p \\
+       & \vspace{-1.5em}\begin{itemize}
+            \item listing - 1p 
+            \item  explicații și comentarii - 1.5p
+        \end{itemize}   &  \\
+      \hline
+      ~\ref{sec:testare} & Testare și validare &  3p \\
+      & \vspace{-1.5em}\begin{itemize}
+            \item prezentarea  rezultatelor obținute prin execuția programului(minimum 3 scenarii de test)- 1.5p 
+            \item analiza rezultatelor - observații și comentarii (concluzii)  - 1.5p
+        \end{itemize}   &  \\
+      \hline
+      &   \hfill  \textbf{TOTAL} 
+      &  \textbf{20p} \\
+      \hline
+\end{tabular}
+\end{center}

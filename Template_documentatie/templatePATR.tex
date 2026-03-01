@@ -1,0 +1,821 @@
+				
+\input{./cls/header}%Format, ,pachete utile,tc. pentru utilizatorii experimentați
+%Template pentru tema de casă la PATR
+%Autor: Daniel IOAN, ACSE, UPB, daniel_mihail.ioan@upb.ro 
+% đupă un template al lui Falk Wittel, ETH Zürich; fwittel@ethz.ch via overleaf.com
+%Last edit: Semestrul I 2025-2026
+
+\begin{document}
+
+% Pagina de titlu 
+\begin{titlepage}
+	\centering
+	{\scshape\Large  Sem. I 2025-2026 \par}
+	%{\scshape\Large Materials III \hspace{2.5cm} Lab report \hspace{2.5cm}HS 2019 \par}
+	\vspace{6cm}
+ \flushleft
+	{\huge\bfseries Proiect PATR\par}
+	{\LARGE\bfseries [Titlu]\par}
+	\vspace{2cm}
+    {\LARGE\bfseries Echipa: X \par} 
+    {\LARGE\bfseries Data: \today \par} % Data se poate trece si manual
+	\vspace{2.5cm}
+	{\large Componența echipei și contribuția individuală (în \% )\par}
+
+
+% \begin{tabular}{|l|l|p{8cm}|}
+% \hline 
+%      Nume Prenume &  Grupa  &Adrese de e-mail \\
+%      \hline
+%      Student1 & 3XXAX &student1@pub.com\\
+%      \hline
+%      (Student2) & 3XXAX & student2@pub.com\\
+%      \hline
+%      (Student3)  & 3XXAX & student3@pub.com\\
+%      \hline
+% \end{tabular}
+ 
+
+\begin{table}[h]
+\small
+\begin{tabular}{|l|c|c|c|c|c|p{5cm}|}\hline
+  Membrii           & A & C & D & PR & CB & e-mail \\
+\hline
+ Student1N Student1P  &            &                 &                   &                &                               &        student1@pub.com     \\ \hline
+ Student2        &            &                 &                   &                &                               &            student2@pub.com  \\ \hline
+ Student3 &            &                 &                   &                &                               &       student3@pub.com      \\ \hline
+                      & 100\%      & 100\%           & 100\%             & 100\%          &                               &            \\ \hline
+\end{tabular}
+\end{table}
+\textit{A-analiză problemă și concepere soluție, C- implementare cod, D-editare documentație, PR-''proofreading", CB - contribuție individuală totală ({[}\%{]})}
+\vfill
+% Bottom of the page
+	{\large {\itshape Membrii echipei declară că lucrarea respectă toate regulile privind onestitatea academică. În caz de nerespectare a acestora tema va fi notată cu \textbf{0(zero) puncte} }  \par}
+%	{\large\itshape Group members declare their contributions to the report to be subject to all the rules governing academic honesty.  \bf{Do not forget to sign!} \par}
+%Was unter Plagiat zu verstehen ist findet sich hier: https://ethz.ch/studierende/de/studium/leistungskontrollen/plagiate.html
+\end{titlepage}
+%%%%%%%%%%%%%%%Ende der Titelseite
+
+
+\pagenumbering{Roman} % general chapters with Roman pagenumbers
+
+% Cuprins_____________________________________________________________
+ \setcounter{tocdepth}{2}
+ \tableofcontents
+ \clearpage
+
+% Capitole______________________________________________________________________
+\setlength{\parskip}{1em} 
+\pagenumbering{arabic}				% Begin arabic page numbering (1,2,...)
+
+
+
+
+% INTRO_____________________________________________________________________
+\chapter{Introducere. Definire problemă}\label{chap:intro}\markright{\thechapter~Introducere}
+
+\begin{center}
+   \Large \color{red} Exemplul, anexele și indicațiile  se vor elimina din draft/versiunea  finală.
+\end{center}
+
+În acestă secțiune va fi descrisă problema care va fi implementată.  
+
+\paragraph{Exemplu}
+
+\color{green} Problema propus\u{a} pentru implementare se refer\u{a} la modelarea accesului la o sta\c{t}ie de benzin\u{a}. \\
+
+\noindent
+Clien\c{t}ii pot alimenta cu combustibil la o benzin\u{a}rie \^{i}n manier\u{a} self-service. Benzin\u{a}ria are M pompe, un singur casier \c{s}i N clien\c{t}i care incearc\u{a} s\u{a} alimenteze. Pentru aceast\u a tem\u a am considerat doar 3 pompe. Coada de a\c steptare pentru alimentare poate con\c tine maxim 10 clien\c ti. La finalul zilei se \^inchide casa, urm\^and ca aceasta s\u a se redeschid\u a la \^inceputul urm\u atoarei zi. \\
+
+
+Condi\c{t}iile pentru organizarea accesului la pomp\u a sunt urm\u{a}toarele:
+
+\begin{itemize}
+    \item atunci când sosește un client nou, acesta utilizează una dintre pompele libere
+	
+    \item clienții noi intră în coadă doar dacă nu există pompe libere
+    \item dac\u a coada de a\c steptare este plin\u a, nu mai pot intra al\c
+    ti clien\c ti \^in coad\u a
+    \item clientul așteaptă ca pompa să finalizeze alimentarea și să transmită suma de plată către casier, după care așteaptă validarea plății
+	\item casierul verifică suma de plată, după care pompa se eliberează, iar clientul poate pleca
+    \item casierul poate verifica plata pentru un singur client/o singură pompă la un moment dat
+    \item dacă mai multe pompe au finalizat alimentarea simultan, ele vor avea acces la casier pe rând
+    \item la sf\^ar\c situl fiec\u arei zile se efectueaz\u a opera\c tia de \^inchidere a casei, bloc\^and restul activit\u a\c tilor, p\^an\u a la redeschiderea acesteia
+    \item în cazul în care există activități în desfășurare la momentul încheierii zilei (precum alimentarea sau efectuarea unei plăți), acestea își finalizează execuția înainte de a fi oprite
+\end{itemize}
+
+
+%Ce problemă? 
+
+
+%Care sunt constrăngerile? Există alte aspecte care trebuie luate in considerare?
+
+
+
+
+
+
+% Analiza problema______________________________________________________________________
+\chapter{Analiza problemei}\label{chap:analiza} \markright{\thechapter~Analiza problemei}
+\color{black} Acest capitol va cuprinde analiza cerințelor.
+\paragraph{Exemplu}
+
+\color{green}
+Implementarea are ca scop simularea aliment\u arii cu carburant la o benzin\u arie cu 3 pompe \c si o coad\u a de a\c steptare de maxim 10 clien\c ti. La deschiderea zilei fiscale primii 3 clien\c ti ajun\c si intr\u a pe r\^and direct la pompe. Dac\u a p\^an\u a la eliberarea uneia dintre pompe sose\c ste un nou client, acesta este pus \^in coada de a\c steptare, \^insa dac\u a o pomp\u a este eliberat\u a \^inaintea sosirii acestuia, clientul va intra direct la pomp\u a, nefiind nevoie s\u a a\c stepte \^in coad\u a. \\
+
+\noindent
+Pompele ruleaz\u a continuu, astfel \^inc\^at disponibilitatea pompelor este verificat\u a constant pentru distribuirea noilor clien\c ti care ajung la benzin\u arie. Dac\u a o pomp\u a este liber\u a, se semnaleaz\u a acest lucru, urm\^and s\u a i se atribuie un client. Acesta poate fi următorul client din coadă sau un client nou în cazul în care coada este goală.\\
+
+\noindent
+Casierul poate citi suma de plat\u a doar de la o singur\u a pomp\u a odat\u a deoarece, chiar dac\u a cele 3 pompe pot funcționa simultan, achitarea se efectueaz\u a secven\c tial, fiind un singur casier. Acesta verifică plata, după care semnalează clientului că poate pleca și pompei că se poate elibera. Din acest moment, o altă pompă poate începe procesul de transmitere și verificare a sumei de plată. \\
+
+\noindent
+Taskul de benzin\u arie semnaleaz\u a deschiderea, respectiv \^inchiderea periodic\u a a zilei fiscale.\\
+
+\noindent
+Analiza unor secvențe corecte de execuție pentru a confirma rularea corespunzătoare a aplicației:
+
+\begin{itemize}
+\item Secvența 1:
+    \begin{itemize}
+        \item sosește un client
+        \item clientul intra la una dintre pompe și alimentează
+        \item pompa încheie alimentarea și transmite suma de plată către casier, iar clientul așteaptă validarea sumei la pompă
+        \item casierul verifică plata
+        \item clientul pleacă, iar pompa se eliberează
+    \end{itemize}
+\item Secvența 2:
+    \begin{itemize}
+        \item sosesc 3 clienți simultan (c1, c2, c3)
+        \item fiecare client intră la una dintre pompe (p1, p2, p3)
+        \item pompele încheie alimentarea, iar clienții așteaptă verificarea plății
+        \item p1 comunică suma de plată către casier, iar acesta o validează
+        \item c1 pleacă, iar p1 se eliberează
+        \item p2 comunică suma de plată către casier, iar acesta o validează
+        \item c2 pleacă, iar p2 se eliberează
+        \item p3 comunică suma de plată către casier, iar acesta o validează
+        \item c3 pleacă, iar p3 se eliberează
+    \end{itemize}
+    
+\item Sevența 3:
+    \begin{itemize}
+        \item sosesc 5 clienți (c1, ..., c5)
+        \item c1, c2, c3 intră la pompe și alimentează; c4 și c5 intră în coadă
+        \item pompele încheie alimentarea, iar clienții așteaptă verificarea plății
+        \item p1 comunică suma de plată către casier, iar acesta o validează
+        \item c1 pleacă, iar p1 se eliberează
+        \item c4 intră la p1 și alimentează
+        \item p2 comunică suma de plată către casier, iar acesta o validează
+        \item c2 pleacă, iar p2 se eliberează
+        \item c5 intră la p2 și alimentează
+        \item p1 încheie alimentarea, iar c4 așteaptă verificarea plății
+        \item p3 comunică suma de plată către casier, iar acesta o validează
+        \item c3 pleacă, iar p3 se eliberează
+        \item p1 comunică suma de plată către casier, iar acesta o validează
+        \item c4 pleacă, iar p1 se eliberează
+        \item p2 încheie alimentarea, iar c5 așteaptă verificarea plății
+        \item p2 comunică suma de plată către casier, iar acesta o validează
+        \item c5 pleacă, iar p5 se eliberează
+    \end{itemize}
+
+\item Secvența 4:
+    \begin{itemize}
+        \item sosesc 2 clienți (c1, c2)
+        \item c1, c2 intră la pompe și alimentează
+        \item p1 încheie alimentarea, c1 așteaptă verificarea plății
+        \item p1 comunică suma de plată către casier
+        \item sosec c3, c4
+        \item c3 intră la p3, iar c4 intră în coadă
+        \item p2 încheie alimentarea, c2 așteaptă verificarea plății
+        \item casierul validează prima plată, c1 pleacă, iar p1 se eliberează
+        \item c4 intră la p1
+        \item p2 comunică suma de plată către casier, iar acesta o validează
+        \item p3 încheie alimentarea, c3 așteaptă verificarea plății
+        \item c2 pleacă, iar p2 se eliberează
+        \item p1 încheie alimentarea, c4 așteaptă verificarea plății
+        \item casierul validează a treia plată, c3 pleacă, iar p3 se eliberează
+        \item p1 comunică suma de plată către casier
+        \item sosesc c5, c6, c7; c5 intră la p2, c6 la p3, iar c7 în coadă
+        \item se încheie ziua
+        \item casierul validează suma comunicată de p1, care se eliberează, iar c4 pleacă
+        \item p2 (c5) și p3 (c6) încheie alimentarea
+        \item se redeschide benzinăria
+        \item c7 intră la p1
+        \item restul operațiilor până la eliberarea celor 3 pompe se desfășoară corespunzător
+    \end{itemize}
+
+\end{itemize}
+
+\noindent
+Evaluarea unor secvențe greșite de execuție:
+
+\begin{itemize}
+\item Secvența 1 - nu se îndeplinește prima condiție:
+    \begin{itemize}
+        \item sosesc 4 clienți simultan
+        \item c1 intră la p1, c2 intră la p2, c3 intră la p3, c4 intră la p1
+    \end{itemize}
+
+\item Secvența 2 - nu se îndeplinește a doua condiție:
+    \begin{itemize}
+        \item sosesc 2 clienți simultan
+        \item c1 intră la p1, c2 intră în coadă
+    \end{itemize}
+
+\item Secvența 3 - nu se respectă limita maximă a cozii de așteptare:
+    \begin{itemize}
+        \item cele 3 pompe sunt ocupate, iar coada conține 10 clienți
+        \item sosește un client nou și intră în coadă
+    \end{itemize}
+
+\item Secvența 4 - nu se respectă condițiile 4 și 5:
+    \begin{itemize}
+        \item un client alimentează
+        \item pompa încheie alimentarea și transmite suma către casier
+        \item clientul pleacă, iar pompa se eliberează
+        \item casierul validează suma de plată
+    \end{itemize}
+
+\item Secvența 5 - nu se respectă condițiile 6 și 7 (casierul poate comunica cu o singură pompă la un anumit moment de timp):
+    \begin{itemize}
+        \item c1 alimentează la p1, iar c2 alimentează la p2
+        \item p1 și p2 încheie alimentarea
+        \item p1 comunică suma de plată
+        \item p2 comunică suma de plată, care se suprascrie
+        \item casierul validează suma de plată găsită
+    \end{itemize}
+
+\item Secvența 6 - nu încetează începerea activităților noi după închiderea casei:
+    \begin{itemize}
+        \item se închide ziua
+        \item sosește un client și intră la pompă
+        \item pompa încheie alimentarea și transmite suma de plată către casier
+    \end{itemize}
+
+\item Secvența 7 - nu se respectă ultima condiție:
+    \begin{itemize}
+        \item un client intră la pompă și începe alimentarea
+        \item se închide ziua
+        \item se redeschide benzinăria
+        \item pompa încheie alimentarea abia după redeschiderea benzinăriei
+    \end{itemize}
+ 
+\end{itemize}
+
+
+
+
+% Aplicația  ___________________________________________________________________________________________________
+\chapter{Aplicația. Structura și soluția de implementare propusă}\label{chap:Rezultate} \markright{\thechapter~Structura și solutie implementare}
+%%%%%%%%%
+\color{black} În acest capitol se vor identifica task-urile care compun aplicația și mecanismele de sincronizare ce vor fi fost utilizate în modelarea și implementarea comportamentului dorit al aplicației.
+
+
+%%%%%%%
+\section{Definirea structurii aplicației}\label{sec:Structura}
+
+\color{black} Aici se definesc (în limbaj natural) task-urile și modul lor de interacționare, fără a detalia mecanismele prin care se realizează aceasta interacțiune. 
+\paragraph{Exemplu}
+
+\color{green} 
+
+Aplicația va fi împărțită pe mai multe task-uri corespunzătoare diferitelor entități care vor interacționa / executa anumite operații: Client, Pompa, Casier, Benzinărie și un task principal (main). În această implementare, task-urile corespund unor fire de execuție.
+
+\subsubsection{\color{green} Task-ul principal}
+Inițializează semafoarele și mutex-urile utilizate și creează thread-urile corespunzătoare Pompelor, Casierului și Benzinăriei. După aceste inițializări, așteaptă ca utilizatorul să introducă comenzi de la tastatură - caracterul 'c' semnifică apariția unui nou Client, orice alt caracter ducând la ieșirea din bucla infinită și încheierea programului. \\
+
+\noindent
+La apariția unui client, se verifică dacă există pompe libere. Dacă da, se consideră că noul client intră direct la una dintre pompe. În caz contrar, se verifică numărul de clienți din coadă. Dacă aceasta nu este plină, clientul este așezat în coadă. În cazul în care coada este plină, se ignoră comanda dată de utilizator și nu se creează un alt thread Client. 
+
+\subsubsection{\color{green}Task de tip Client}
+
+\noindent
+Atunci când un thread Client este lansat în execuție, acesta generează o valoare semnificând cantitatea de carburant pe care o dorește și verifică disponibilitatea pompelor. Dacă una dintre pompe este liberă, se marchează ocuparea acesteia. Dacă toate pompele sunt ocupate, task-ul așteaptă ca una dintre ele să se elibereze. \\
+
+\noindent
+După ce clientul ocupă una dintre pompe, acesta pune în bufferul corespunzător valoarea generată anterior, apoi așteaptă ca pompa să semnalizeze încheierea operației de alimentare. Odată finalizată această operație, clientul așteaptă confirmarea plății de la casier, după care clientul poate pleca, iar thread-ul care îi corespunde se încheie.
+
+\subsubsection{\color{green} Task de tip Pompă}
+
+Fiecărei pompe îi corespunde un fir de execuție. Acestea sunt create la pornirea aplicației și rulează până la încetarea acesteia. Pompele verifică periodic dacă un client a solicitat alimentarea, atât timp cât benzinăria este deschisă. Când se încheie ziua, pompele se opresc din a verifica dacă apar clienți noi. \\
+
+\noindent
+Atunci când este detectat un client de una dintre pompe, aceasta citește cantitatea de benzină cerută, calculează suma ce trebuie plătită și începe alimentarea. Când aceasta ia sfârșit, pompa notifică clientul și transmite totalul de plată către casier dacă este liber. Altfel, așteaptă eliberarea casierului. În urma confirmării plății de către casier, pompa se eliberează. \\
+
+\noindent
+În cazul în care încheierea zilei apare în timpul alimentării, pompa își continuă activitatea până la final și abia apoi intră în starea de pauză. 
+
+\subsubsection{\color{green} Task de tip Casier}
+Casierul așteaptă ca o pompă să îi transmită suma de plată. Când una dintre pompe îi comunică o valoare, casierul o citește și efectuează validarea plății. În urma acestei operații, transmite pompei faptul că se poate elibera, iar clientului că poate pleca. \\
+
+\noindent
+Similar task-urilor Pompă, casierului îi corespunde un fir de execuție creat la pornirea aplicației, acesta rulând până la închiderea ei. \\
+
+\noindent
+Dacă în timp ce se efectua o plată benzinăria se închide, casierul nu mai așteaptă alte sume până când nu se redeschide benzinăria.
+
+\subsubsection{\color{green} Task de tip Benzinărie}
+În mod periodic acest task semnalează încheierea zilei, astfel încât task-urile Pompă și Casier sa-și înceteze activitatea după ce se încheie operațiile aflate deja în curs, iar thread-ul principal să nu mai primească input-uri de la utilizator. După o perioadă predefinită de timp, thread-ul marchează redeschiderea benzinăriei, iar celelalte task-uri își reiau activitatea. Și task-ul Benzinărie rulează continuu, precum Pompă și Casier.
+
+%%%%%%%%%
+\section{Definirea soluției în vederea implementării}\label{sec:Mecanisme}
+
+\color{black} În această secțiune se va specifica modul în care se va (fi) implementat aplicația propriu-zisă. Se vor specifica mecanismele de sincronizare, comunicare între taskuri și de planificare a task-urilor pe condiție de timp, care au fost selectate din framework-ul de programare real-time. Se detaliază aspecte particulare legate de implementare (e.g., particularități ale limbajului, argumente pentru mecanismele utilizate). De asemenea, se adauga detalii despre modul în care este utilizata plăcuța Arduino(e.g., schema circuitului, utilitatea elementelor de circuit) 
+
+
+\paragraph{Exemplu}
+\color{green} 
+
+Solu\c tia a fost implementat\u a \^pe o plăcuță Arduino Mega 2560, folosind \texttt{FreeRTOS.h} \\
+
+\noindent
+Pentru a putea satisface condițiile de funcționare corectă a aplicației, am ales să utilizăm următoarele mecanisme în plus față de soluția din Xenomai:
+
+\begin{itemize}
+    \item 5 timere asociate fiec\u arui posibil client \textit{LED\_clienti\_timer} folosite pentru a gestiona aprinderea LED-ului corespunzător, cu scopul de a oferi un indicator vizual acțiunii curente
+    \item 2 timere asociate pompelor \textit{LED\_pompe\_timer} cu un rol similar celor amintite anterior
+    \end{itemize}
+
+\begin{figure} [!htb]
+\centering
+\includegraphics[width=1\textwidth]{IMAGES/diagrama.jpg}
+\caption{\label{fig:taskuri}\color{green} Solu\c{t}ia implementată - organigrama task-urilor ({\color{red} dacă este cazul})}
+\end{figure} 
+
+\subsubsection{\color{green} Cod culori}
+Pentru ca modul de funcționare a aplicației să poată fi urmărit mai ușor, am adăugat o serie de LED-uri care să acționeze drept indicatoare luminoase ale stadiului de execuție în care se află task-ul corespunzător. Fiecare client este reprezentat de un LED RGB, iar pompelor le corespund câte un LED verde și unul roșu. \\
+
+\noindent
+Pentru clienti:
+\begin{itemize}
+    \item roșu: așteaptă în coadă 
+    \item galben: clientul este următorul la pompă
+    \item verde intermitent: clientul alimentează
+    \item albastru: alimentarea s-a încheiat și se așteaptă rândul la casier
+    \item mov intermitent: se așteaptă validarea plății de către casier
+\end{itemize}
+
+\noindent
+Pentru pompe:
+\begin{itemize}
+    \item verde: pompă liberă 
+    \item roșu: pompa ocupată (alimentează)
+    \item roșu intermitent: pompa așteaptă să transmită suma de plată către casier
+    \item roșu + verde intermitent: se așteaptă validarea plății de către casier
+\end{itemize}
+
+
+
+
+
+
+\section{Implementarea soluției}
+\label{sec:implementare}
+
+\color{black} În această secțiune se va prezenta codul aplicației. Fie se vor insera comentarii în cod fie se vor discuta pe fragmente mai mari pentru a explica modul de lucru.
+
+
+\paragraph{Exemplu}
+
+\color{green} 
+\noindent
+\small
+\begin{lstlisting}[language=C]
+#include <Arduino_FreeRTOS.h>
+#include <semphr.h>
+#include "timers.h"
+
+#define BUTON 2
+
+// Pinii pentru leduri pompe
+#define LED_POMPA0R 22
+#define LED_POMPA1R 23
+
+#define LED_POMPA0G 24
+#define LED_POMPA1G 25
+
+// Pinii pentru leduri clienti
+#define LED_CLIENT0B 26
+#define LED_CLIENT1B 27
+#define LED_CLIENT2B 28
+#define LED_CLIENT3B 29
+#define LED_CLIENT4B 30
+
+#define LED_CLIENT0G 32
+#define LED_CLIENT1G 33
+#define LED_CLIENT2G 34
+#define LED_CLIENT3G 35
+#define LED_CLIENT4G 36
+
+#define LED_CLIENT0R 38
+#define LED_CLIENT1R 39
+#define LED_CLIENT2R 40
+#define LED_CLIENT3R 41
+#define LED_CLIENT4R 42
+
+#define LED_BLINK_PERIOD (pdMS_TO_TICKS(200))
+
+void shift(int *coada);
+
+void pompa(int *poz);
+void client(int *poz);
+void casier(void *pvParameters);
+void LedTimerCallback(TimerHandle_t timer);
+
+int debouncing_time = 200;
+volatile unsigned long last_millis;
+
+int pompe[2] = {0, 1}, clienti[5] = {0, 1, 2, 3, 4}, litri[2];
+int coada[5] = {-1, -1, -1, -1, -1}; 
+int pret_l = 1, sum;
+
+// LED Clienti
+int LED_clientiR[5] = {LED_CLIENT0R, LED_CLIENT1R, LED_CLIENT2R,...
+    ...LED_CLIENT3R, LED_CLIENT4R};
+int LED_clientiG[5] = {LED_CLIENT0G, LED_CLIENT1G, LED_CLIENT2G,...
+    ...LED_CLIENT3G, LED_CLIENT4G};
+int LED_clientiB[5] = {LED_CLIENT0B, LED_CLIENT1B, LED_CLIENT2B,...
+    ...LED_CLIENT3B, LED_CLIENT4B};
+
+// LED Pompe
+int LED_pompeR[2] = {LED_POMPA0R, LED_POMPA1R};
+int LED_pompeG[2] = {LED_POMPA0G, LED_POMPA1G};
+
+bool client_activ[5], pompa_libera[2] = {1, 1}, open = 1;
+bool blink_purple[5], blink_both[2];
+
+// SEMAFOARE
+SemaphoreHandle_t sem_client_nou[5], sem_alim[2];
+SemaphoreHandle_t semafor_pompe, sem_scriere_sum, sem_citire_sum, sem_achitat, sem_client_casier;
+
+// MUTEX
+SemaphoreHandle_t mutex_sum;
+
+TimerHandle_t LED_clienti_timer[5], LED_pompe_timer[2];
+
+void setup()
+{
+  int i;
+  Serial.begin(9600);
+
+  Serial.println("");
+  Serial.println("S-a deschis benzinaria.");
+
+  // Setare pini
+  for(i = 0; i < 5; i++)
+  {
+    pinMode(LED_clientiR[i], OUTPUT);
+    pinMode(LED_clientiG[i], OUTPUT);
+    pinMode(LED_clientiB[i], OUTPUT);
+  }
+  
+  for(i = 0; i < 2; i++)
+  {
+    pinMode(LED_pompeR[i], OUTPUT);
+    pinMode(LED_pompeG[i], OUTPUT);
+  }
+
+  // Creare task-uri pompe
+  xTaskCreate(pompa, "pompa1", 128, &pompe[0], 1, NULL);
+  xTaskCreate(pompa, "pompa2", 128, &pompe[1], 1, NULL);
+  
+  // Creare task-uri clienti
+  xTaskCreate(client, "client1", 128, &clienti[0], 1, NULL);
+  xTaskCreate(client, "client2", 128, &clienti[1], 1, NULL);
+  xTaskCreate(client, "client3", 128, &clienti[2], 1, NULL);
+  xTaskCreate(client, "client4", 128, &clienti[3], 1, NULL);
+  xTaskCreate(client, "client5", 128, &clienti[4], 1, NULL);
+  
+  // Creare task casier
+  xTaskCreate(casier, "casier", 128, NULL, 1, NULL);
+  
+  // Timere LED-uri
+  for(i = 0; i < 5; i++)
+    LED_clienti_timer[i] = xTimerCreate("LED CL TIMER",
+                        LED_BLINK_PERIOD, pdTRUE, 0, LedTimerCallback);
+
+  for(i = 0; i < 2; i++)
+    LED_pompe_timer[i] = xTimerCreate("LED PMP TIMER", 
+                LED_BLINK_PERIOD, pdTRUE, 0, LedTimerCallback);
+
+  //--------------- INITIALIZARI SEMAFOARE ----------------------
+  for(i = 0; i < 5; i++)
+  {
+    sem_client_nou[i] = xSemaphoreCreateBinary();
+    if(!sem_client_nou[i])
+    {
+      Serial.print("Eroare la initializarea sem_client_nou de ");
+      Serial.println(i);
+    }
+  }
+
+  sem_alim[0] = xSemaphoreCreateBinary();
+  sem_alim[1] = xSemaphoreCreateBinary();
+
+  semafor_pompe = xSemaphoreCreateCounting(2, 2);
+  if(!semafor_pompe)
+    Serial.print("Eroare la initializarea semafor_pompe.");
+
+  sem_citire_sum = xSemaphoreCreateBinary();
+  sem_scriere_sum = xSemaphoreCreateBinary();
+  xSemaphoreGive(sem_scriere_sum); // vrem sa-l initializam pe 1,
+  //deci facem eventual un prim POST pe el
+  sem_achitat = xSemaphoreCreateBinary(); // se initializeaza pe 0
+  sem_client_casier = xSemaphoreCreateBinary();
+  //------------ INITIALIZARI SEMAFOARE ---------------------------------------
+
+  // Initializare mutex
+  mutex_sum = xSemaphoreCreateMutex();
+
+  attachInterrupt(digitalPinToInterrupt(BUTON), debounceInterrupt, RISING);
+}
+
+void loop() 
+{}
+
+void debounceInterrupt() 
+{
+  int i;
+  if((long)(millis() - last_millis) >= debouncing_time) 
+  {
+    for(i = 0; i < 5; i++)
+      if(open)
+        if(!client_activ[i])
+        {
+          xSemaphoreGiveFromISR(sem_client_nou[i], NULL);
+          break;
+        }
+    last_millis = millis();
+  }
+}
+
+void pompa(int *poz)
+{
+  int p = *poz;
+  int l; // Cantitate carburant
+
+  // Pompa incepe libera (LED verde aprins)
+  pompa_libera[p] = 1;
+  digitalWrite(LED_pompeG[p], 1);
+  digitalWrite(LED_pompeR[p], 0);
+  blink_both[p] = 0;
+  
+  while(1)
+  { 
+    if(!pompa_libera[p])
+    { 
+      // Pompa s-a ocupat
+
+      // Stabilirea urmatorului client care asteapta eliberarea unei pompe 
+      shift(coada);
+
+      // LED rosu aprins
+      digitalWrite(LED_pompeR[p], 1);
+      digitalWrite(LED_pompeG[p], 0);   
+            
+      l = litri[p];
+      
+      Serial.print("Pompa ");
+      Serial.print(p);
+      Serial.print(" alimenteaza ");
+      Serial.print(l);
+      Serial.println(" litri.");
+
+      // Simulare perioada alimentare
+      vTaskDelay(2000 / portTICK_PERIOD_MS);
+
+      // S-a incheiat alimentarea, se anunta clientul
+      xSemaphoreGive(sem_alim[p]);
+
+      // Pompa asteapta sa transmita suma de plata catre casier
+      xSemaphoreTake(sem_scriere_sum, portMAX_DELAY);       
+      // Clipeste doar rosu
+      blink_both[p] = 0;
+      xTimerStart(LED_pompe_timer[p], 0);
+
+      xSemaphoreTake(mutex_sum, portMAX_DELAY);
+      sum = l * pret_l;
+      xSemaphoreGive(mutex_sum);
+      
+      xSemaphoreGive(sem_citire_sum);
+      
+      // Clipeste rosu si verde cat asteapta casierul
+      digitalWrite(LED_pompeR[p], 0);
+      digitalWrite(LED_pompeG[p], 0);
+      blink_both[p] = 1;
+      xTimerReset(LED_pompe_timer[p], 0);
+
+      // Pompa asteapta confirmarea platii
+      xSemaphoreTake(sem_achitat, portMAX_DELAY);
+      xTimerStop(LED_pompe_timer[p], 0);
+
+      // Pompa se elibereaza
+      blink_both[p] = 0;
+      digitalWrite(LED_pompeG[p], 1);
+      digitalWrite(LED_pompeR[p], 0);
+
+      vTaskDelay(100 / portTICK_PERIOD_MS);  
+    }
+    vTaskDelay(1000 / portTICK_PERIOD_MS);
+  }
+}
+
+void client(int *poz)
+{
+  int p = *poz;
+  int i;
+  int l = 10*(p+1); // cantitate de combustibil
+  int de_platit = l*pret_l;
+  while(1)
+  { 
+    xSemaphoreTake(sem_client_nou[p], portMAX_DELAY);
+    client_activ[p] = 1;
+
+    // Rosu cat asteapta sa ii vina randul
+    digitalWrite(LED_clientiR[p], 1);
+
+    // Clientul se aseaza in coada pe prima pozitie libera
+    for(i = 0; i < 5; i++)
+      if(coada[i] == -1)
+      {
+        coada[i] = p;
+        break;
+      }
+    
+    Serial.print("Clientul ");
+    Serial.print(p);
+    Serial.println(" se aseaza in coada.");
+
+    // clientul verifica daca este randul lui la alimentare
+    while(1)
+    {
+      vTaskDelay(50 / portTICK_PERIOD_MS);
+      if(coada[0] == p)
+        break;
+    }
+
+    // Galben cand este urmatorul la pompa
+    digitalWrite(LED_clientiG[p], 1);
+      
+    xSemaphoreTake(semafor_pompe, portMAX_DELAY);
+
+    // Verifica pompa libera
+    if(pompa_libera[0])
+      i = 0; 
+    else
+      i = 1;
+
+    pompa_libera[i] = 0;
+    litri[i] = l;
+
+    // Clipeste verde cat alimenteaza
+    digitalWrite(LED_clientiR[p], 0);
+    blink_purple[p] = 0;
+    xTimerStart(LED_clienti_timer[p], 0);
+    xSemaphoreTake(sem_alim[i], portMAX_DELAY);
+
+    // Albastru cat asteapta randul la casier
+    digitalWrite(LED_clientiR[p], 0);
+    digitalWrite(LED_clientiG[p], 0);
+    digitalWrite(LED_clientiB[p], 1);
+
+    // verifica daca este randul lui la achitare
+    while(1)
+    {
+      vTaskDelay(200 / portTICK_PERIOD_MS);
+      if(sum == de_platit)
+        break;
+    }
+
+    // Clipeste mov cat plateste
+    digitalWrite(LED_clientiR[p], 0);
+    digitalWrite(LED_clientiG[p], 0);
+    digitalWrite(LED_clientiB[p], 0);
+    blink_purple[p] = 1;
+    xTimerStart(LED_clienti_timer[p], 0);
+
+    // Asteapta plata la casier
+    xSemaphoreTake(sem_client_casier, portMAX_DELAY);
+    
+    Serial.print("Clientul ");
+    Serial.print(p);
+    Serial.println(" a plecat.");
+    
+    // Clientul pleaca si elibereaza pompa
+    client_activ[p] = 0;
+    pompa_libera[i] = 1;
+    
+    xTimerStop(LED_clienti_timer[p], 0);  
+    digitalWrite(LED_clientiR[p], 0);
+    digitalWrite(LED_clientiG[p], 0);
+    digitalWrite(LED_clientiB[p], 0);
+    
+    xSemaphoreGive(semafor_pompe);
+  }
+}
+
+void casier(void* pvParameters)
+{
+  int pret;
+  while(1)
+  {
+    xSemaphoreTake(sem_citire_sum, portMAX_DELAY);
+    
+    xSemaphoreTake(mutex_sum, portMAX_DELAY);
+    pret = sum;
+    Serial.print("Casierul incaseaza ");
+    Serial.print(pret);
+    Serial.println(" lei.");
+    vTaskDelay(1000 / portTICK_PERIOD_MS); 
+    xSemaphoreGive(mutex_sum);
+    
+    xSemaphoreGive(sem_scriere_sum); 
+    
+    xSemaphoreGive(sem_client_casier);
+    
+    xSemaphoreGive(sem_achitat);
+  }
+}
+
+void shift(int *coada)
+{
+	int i;
+	for(i = 1; i < 5; i++)
+	{
+		coada[i - 1] = coada[i];
+		if(coada[i] == -1)
+			break;
+	}
+	coada[4] = -1;
+}
+
+void LedTimerCallback(TimerHandle_t timer)
+{
+  int i;
+  for(i = 0; i < 5; i++)
+    if(timer == LED_clienti_timer[i])
+    {
+      if(blink_purple[i])
+      {
+        digitalWrite(LED_clientiR[i], !digitalRead(LED_clientiR[i]));
+        digitalWrite(LED_clientiB[i], !digitalRead(LED_clientiB[i]));
+      }
+      else
+        digitalWrite(LED_clientiG[i], !digitalRead(LED_clientiG[i]));
+      break;
+    }
+  
+  for(i = 0; i < 2; i++)
+    if(timer == LED_pompe_timer[i])
+    {
+      if(blink_both[i])
+      {
+        digitalWrite(LED_pompeR[i], !digitalRead(LED_pompeR[i]));
+        digitalWrite(LED_pompeG[i], !digitalRead(LED_pompeG[i]));
+      }
+      else
+        digitalWrite(LED_pompeR[i], !digitalRead(LED_pompeR[i]));
+      break;
+    }
+}
+\end{lstlisting}
+\normalsize
+
+% Testare, Validare și Concluzii/Discuții
+\chapter{Testarea aplicației și validarea soluției propuse}
+\label{sec:testare}
+\markright{\thechapter~Testare și validare}
+\color{black} Această secțiune include comentarii despre modul în care se execută programul. Se obține ceea ce s-a specificat în Secțiunea \ref{chap:analiza} ?. De asemenea, aici se inserează rezultatele execuției în urma rulării aplicației dezvoltate, precum și observații și concluzii. 
+
+
+\paragraph{Exemplu}
+
+\color{green} 
+
+Aplicația a fost testată constant pe parcursul dezvoltării ei. Toate elementele noi de sincronizare și comunicație, dar și toate funcționalitățile adăugate au fost testate, pe cât posibil, mai întâi individual pentru a se asigura faptul că acestea operează în modul dorit, dar și în urma integrării lor graduale în sistemul complet, astfel încât acestea să nu interfereze cu restul aplicației aflate în stadiul respectiv. \\
+
+\noindent
+În ceea ce privește validarea soluției, după implementarea tuturor funcționalităților necesare au fost folosite secvențe de intrare similare celor descrise în secțiunea 2 a documentației, astfel încât să fie acoperită o plajă cât mai largă de posibile succesiuni de evenimente. Validarea constă în introducerea de la tastatură a unui număr variat de clienți în diverse momente de timp din funcționarea aplicației. \\
+
+\noindent
+În urma observațiilor făcute în baza acestor teste, aplicația a fost modificată pentru a se obține o comportare cât mai apropiată de cea ideală. În stadiul actual, programul răspunde în mod satisfăcător oricărei secvențe de intrare introduse.
+
+
+\hspace{-1cm}
+\begin{tabular}[t]{c c}
+    \raisebox{\dimexpr - \height + \ht \strutbox}{\includegraphics[width=.4\textwidth]{IMAGES/Test1.png}}
+    & 
+    \raisebox{\dimexpr - \height + \ht \strutbox}{\includegraphics[width=.4\textwidth]{IMAGES/Test2.png}} 
+    \\
+\end{tabular}
+
+
+\color{black}
+% Bibliografie__________________________________________________________________
+\printbibliography
+% Anexe______________________________________________________________________
+\appendix
+\input{./cls/Barem+info} %Barem și alte detalii tehnice A SE ELIMINA DIN DOCUMENTUL FINAL !!!!
+\input{./cls/Indicații} %indicațiile de redactare. A SE ELIMINA DIN DOCUMENTUL FINAL !!!1
+
+\end{document}

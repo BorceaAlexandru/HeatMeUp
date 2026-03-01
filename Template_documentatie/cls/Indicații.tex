@@ -1,0 +1,162 @@
+\chapter{Indicații de redactare}
+\markright{\thechapter~Indicații de redactare}
+
+%%%%%%
+\section{Organizare document}\label{sec:structura}
+Documentul are structura următoare: Chapter>Section>Subsection>Subsubsection>Paragraph. 
+%%%
+\subsection{Exemplu - Subsection}\label{sec:structura-Subsection}
+Aceasta este o subsecțiune
+%%%%
+\subsubsection{Exemplu - Subsubsection}\label{sec:structura-Subsection-Subsubsection}
+Aceasta este o subsecțiune. Fiind nivelul 4 în ierarhia capitolelor numărul secțiunii nu se afișează. Într-o documentație de mici dimensiuni nu ar fi necesar să fie utilizat.
+
+
+%%%%%%%%%%%%
+\section{Dimensiune font} \label{sec:Font}
+Dimensiunile disponibile ale fontului sunt {\tiny tiny} {\footnotesize footnote} {\small mic} {\normalsize normal} {\Large mare} {\huge uriaș} {\Huge gigant}. Pentru italic se utilizează \textit{comanda textit}, iar pentru bold   \textbf{textbf.}.  
+
+%%%%%%%%
+\section{Formule}\label{sec:Formule}
+
+Formulele  pot fi scrise în interiorul paragrafelor folosind \$, e.g. $5=2>a\cdot \alpha$. Ecuațiile mai importante/de dimensiuni mai mari se pot scrie astfel: 
+
+\begin{equation}\label{eq:exemplu}
+P_\text{3.O} = a_0 +a_1\omega + a_2 \omega^2 +a_3\omega^3.
+\end{equation}
+
+În acest mod ecuațiile pot fi referențiate în text ~\ref{eq:exemplu}
+%%%%%%%%%%%%
+\section{Tabele}\label{sec:Tabele}
+
+Există diferite medii pentru tabele (tabular, longtable, table, tabbing etc.). Tabelele sunt obiecte de tip floating, ca și imaginile, deci sunt plasate în document de către algoritm. Se definesc coloanele, legenda și apoi conținutul efectiv al tabelului. Definițiile coloanelor sunt: l=stânga; c=centrat; r=dreapta, p\{{lățimea coloanei\}.  Exemplu:
+
+\begin{verbatim} 
+\begin{table}[H]
+\centering
+   \caption{Beispiel einer einfachen Tabelle.}   \label{tab:Beispiel}
+\begin{tabular}{|p{60mm}|l|}
+\hline
+links oben               &     rechts oben  \\ \hline \hline
+links unten   & rechts unten   \\ \hline
+\end{tabular}
+\end{table}
+\end{verbatim}
+\begin{table}[H]
+\centering
+   \caption{Tabel simplu}   \label{tab:exemplu}
+\begin{tabular}{|p{60mm}|l|}
+\hline
+stânga sus                 &     dreapta sus  \\ \hline \hline
+stânga jos   & dreapta jos   \\ \hline
+\end{tabular}
+\end{table}
+
+Se pot utiliza de asemenea editoare de tabele, în special în cazul tabelelor mari, care pot, eventual, converti, inclusiv,  tabele Excel (e.g., \url{https://www.tablesgenerator.com}), după convertire fiind necesară doar copierea codului în documentul respectiv.  Legenda tabelului trebuie să fie {\scshape\Large întotdeauna deasupra} tabelului (a se vedea Tab.~\ref{tab:exemplu}).
+
+%%%%%%%%%
+\section{Figuri}\label{sec:Abbildungen}
+
+La fel ca și tabelele, figurile/imaginile sunt \textit{floating objects}, fiind aranjate în conformitate cu specificațiile de format. Instrucțiunile/specificațiile legate de poziționare pot fi:  h = aici; t = partea de sus a paginii; b=partea de jos; p= pe o pagina separată. Plasarea poate fi forțată cu [H], dar acest lucru nu este avantajos în cele mai multe cazuri. Dimensiunea este specificată prin lățime sau înălțime. Există, de asemenea, scară, unghi, etc.. Specificațiile legate de dimensiune sunt în \textit{pt, mm, cm, sau proporții ale lățimii liniei (textwidth) sau ale lățimii paginii}. Ca recomandare, păstrați imaginile cât mai mici posibil, dar lizibile și folosiți grafică vectorială PDF, dacă este posibil. Formatele PDF, JPG și PNG sunt bune. Un prim exemplu este prezentat în fig.~\ref{fig:exemplu}.
+
+ \begin{figure}[htb]
+	\begin{center}
+	\includegraphics[width=0.85\textwidth]{IMAGES/cmap.jpg}
+    \caption{\label{fig:exemplu} Exemplu ilustrativ}
+  	\end{center}
+\end{figure}
+%%%%%%%%%
+\section{Referințe}\label{sec:referenzen}
+
+Toate obiectele la care se face referire (formule, tabele, capitole, figuri) au propriile contoare. O etichetă ar trebui să fie setată peste tot. Etichetele care spun ceva, de exemplu, o etichetă pentru ecuații ca etichetă \{eq:exemplu\}, pentru figuri eticheta \{fig:exemplu\}, tabele \{tab:exemplu\} etc., au sens. Dacă apoi faceți referințe, acest lucru se face cu comanda ref{eq:exemplu}. Eu aș oferi întotdeauna fiecărui obiect definit o etichetă, acest lucru ușurează lucrul. Până acum am definit ecuația~\ref{eq:exemplu}, tabelul~\ref{tab:exemplu}, figurile~\ref{fig:exemplu}-\ref{fig:exemplu} în capitolul~\ref{chap:analiza}. Pachetul hyperref este setat în antet, adică în documentul PDF final toate referințele, capitolele din cuprins  sunt încorporate ca hyperlink-uri (marcate în culori).
+%%%%%%%%%%%
+\section{Liste}\label{sec:itemize}
+
+Enumerările sunt ideale pentru structurarea unor probleme complicate și extinse. Ele pot fi elemente de tip bullet (sau liste cu buline): 
+\begin{itemize}
+\item Item 1 
+\item[$\Omega$] Item 2. Element special între paranteze pătrate.
+\end{itemize}
+Enumerările pot fi, de asemenea, imbricate în toate combinațiile posibile:
+\begin{enumerate}
+  \item Primul item
+  \begin{enumerate}
+     \item primul sub-punct 
+     \item al doilea sub-punct
+  \end{enumerate}
+  \item Al doilea item
+    \begin{itemize}
+    \item Item 1 
+    \item[$\Omega$] Item 2. Element special între paranteze pătrate.
+    \end{itemize}
+\end{enumerate}
+
+Câteva indicații(sub formă de listă) pentru redactarea unui raport/unei teme :
+\begin{itemize}
+    \item Fiți conștienți de faptul că scrierea unui raport durează câteva ore, acest lucru este inclus în numărul de credite al cursului.
+    \item Folosiți propoziții simple, scurte, dar fără emoție sau argou.
+    \item Fiți preciși și structurați în prezentare.
+    \item KISS = keep it short \& simple; concentrați-vă asupra lucrurilor esențiale și folosiți doar elementele esențiale.
+    \item Nu amestecați niciodată rezultatele/observațiile cu interpretările. Acestea sunt capitole diferite.
+    \item Fiți conciși în descrierea celor cunoscute și citați referințe bibliografice (corect din punct de vedere formal). Mai degrabă petreceți timp cu concluziile.
+    \item Fiți critici cu privire la munca voastră și încercați să învățați de la alții, dar nu copiați niciodată {\scshape\Large} de la \grqq prieteni\grqq.
+\end{itemize}
+%%%%%%%%%%%%
+\section{Inserare cod în program}
+Un exemplu inserare cod program:
+
+\medskip
+\medskip
+
+\noindent
+{\textbf{Listing 1}:}
+{\small
+\begin{verbatim}
+package ServerTiparire;
+
+public class Server_ABC {
+
+	   protected static final SemBin B = new SemBin(0, "B"); 
+	   protected static final SemBin C = new SemBin(1, "C");  
+	   protected static final Semafor sum = new Semafor(0, "A");   
+
+.....
+}
+\end{verbatim}
+
+O alternativă ar fi utilizarea \emph{package}-ului \verb|listings| (\url{https://ctan.org/pkg/listings}):
+
+{\small
+\begin{lstlisting}[language=C]
+void sig_handler(int sig_no){
+if(sig_no == SIGSEGV){
+// executa o anumita operatie
+}
+++sig_count;
+ }
+\end{lstlisting}
+}
+
+
+
+%%%%%%%%%%%%
+\section{Bibliografie}
+
+Citarea în \LaTeX este foarte simplă. Toate sursele sunt adunate într-un fișier *.bib sub formă de bib-items. Bib-items pot fi exportate și copiate direct de pe multe site-uri web și alte programe (cum ar fi Mendeley, Zotero, \url{https://scholar.google.ro/}). Un exemplu de carte, o pagină web și un articol (mai multe exemple în fișierul {\em bibliography.bib}):
+\begin{verbatim}
+@book{Weibull_McCool_2012,
+title = "{Using the Weibull Distribution}",
+author = "J.I.McCool",
+year = "2012",
+publisher = "Wiley"
+}
+
+@misc{wiki_book,
+   author = "{Wikipedia contributors}",
+   title = "Latex - Featured WikiBook",
+   year = "2019",
+   url = "https://en.wikibooks.org/wiki/LaTeX",
+   note = "[Online; accessed 23-Octovber-2019]"
+ }
+\end{verbatim}
+În text, sursele sunt citate prin comanda {\em cite} \cite{Weibull_McCool_2012,wiki_book,BeuermannSascha2002EvlP,Leigh-Phoenix-Beyerlein_2000}. Bibliografia este creată automat.
